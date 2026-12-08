@@ -2,13 +2,13 @@
 /* Layout: sticky header, split hero (intro left, weekly schedule right), category sections with card grid, modal + cart drawer.
    Rebrand: edit the CONFIG block in the script (name, phone, address, menu) and --accent below. One accent colour only. */
 :root {
-  --bg: #fbf7f0;
+  --bg: #fbf7fa;
   --surface: #ffffff;
   --fg: #1c1d1b;
   --muted: #62665f;
   --line: #e3e4df;
-  --tile: #f3e9dc;
-  --accent: #8a1c1c;
+  --tile: #f6e6ee;
+  --accent: #b0125b;
   --accent-fg: #ffffff;
   --shadow: 0 12px 40px rgba(20, 24, 20, .18);
   --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
@@ -17,13 +17,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #131513; --surface: #1b1d1a; --fg: #eef0ec; --muted: #9aa097; --line: #2c2f2a; --tile: #242722;
-    --accent: #e8b84a; --accent-fg: #2a0a0a; --shadow: 0 12px 40px rgba(0, 0, 0, .55);
+    --accent: #f06aa6; --accent-fg: #2a0616; --shadow: 0 12px 40px rgba(0, 0, 0, .55);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #131513; --surface: #1b1d1a; --fg: #eef0ec; --muted: #9aa097; --line: #2c2f2a; --tile: #242722;
-  --accent: #e8b84a; --accent-fg: #2a0a0a; --shadow: 0 12px 40px rgba(0, 0, 0, .55);
+  --accent: #f06aa6; --accent-fg: #2a0616; --shadow: 0 12px 40px rgba(0, 0, 0, .55);
   color-scheme: dark;
 }
 
@@ -197,9 +197,9 @@ dialog::backdrop { background: rgba(10, 12, 10, .55); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
-/* NT's Kitchen additions */
-:root { --gold: #e8b84a; }
-#logo { border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid var(--accent); flex: none; }
+/* site additions */
+:root { --gold: #f7a8cb; }
+#logo { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font: 700 1.2rem/1 var(--font-display); flex: none; }
 .hero-card .eyebrow { color: var(--gold); }
 .chips { display: flex; gap: 8px; overflow-x: auto; padding: 22px 0 4px; scrollbar-width: none; }
 .chips a { flex: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--fg); background: var(--surface); font-size: .9rem; font-weight: 500; }
