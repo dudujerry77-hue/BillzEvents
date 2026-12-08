@@ -97,7 +97,7 @@ var CONFIG = {
   /* menu: every item, no dropdown */
   function renderMenu() {
     $("menu").innerHTML = '<div class="grid">' + CONFIG.menu.map(function (m) {
-      return '<button type="button" class="card" data-id="' + m.id + '"><div class="thumb">' + thumb(m) + '</div><div class="card-body"><h3>' + esc(m.name) + '</h3><p>' + esc(m.desc) + '</p><span class="price">' + money(m.price) + '</span></div></button>';
+      return '<button type="button" class="card" data-id="' + m.id + '"><div class="thumb">' + thumb(m) + '</div><div class="card-body"><h3>' + esc(m.name) + '</h3><p>' + esc(m.desc) + '</p><div class="card-foot"><span class="price">' + money(m.price) + '</span><span class="add-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.6 9H8z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></span></div></div></button>';
     }).join("") + '</div>';
   }
   renderMenu();
@@ -117,7 +117,7 @@ var CONFIG = {
   /* item dialog */
   var cur = null, q = 1;
   var itemDlg = $("item"), cartDlg = $("cart");
-  function setQty(n) { q = Math.max(1, Math.min(50, n)); $("iQty").textContent = q; $("iAdd").textContent = "Add to cart · " + money(cur.price * q); }
+  function setQty(n) { q = Math.max(1, Math.min(50, n)); $("iQty").textContent = q; $("iAdd").textContent = "Add to cart"; $("iBuy").textContent = "Buy now · " + money(cur.price * q); }
   function openItem(id) {
     cur = byId[id];
     $("iThumb").innerHTML = thumb(cur);
@@ -138,6 +138,11 @@ var CONFIG = {
     cart[cur.id] = (cart[cur.id] || 0) + q;
     save(); render(); itemDlg.close();
     toast(q + " × " + cur.name + " added");
+  };
+  $("iBuy").onclick = function () {
+    cart[cur.id] = (cart[cur.id] || 0) + q;
+    save(); render(); itemDlg.close();
+    $("send").onclick();
   };
 
   /* cart */
